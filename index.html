@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TalkMusic - Transcript to Music</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">TalkMusic Prototype</p>
+        <h1>Chat Text Into Playable Music</h1>
+        <p class="subtitle">
+          Letters become notes, spaces become rests, and every message can become a melody.
+        </p>
+      </header>
+
+      <section class="panel input-panel">
+        <label for="transcript">Transcript</label>
+        <textarea id="transcript" placeholder="Type or paste a chat transcript..."></textarea>
+
+        <div class="controls">
+          <button id="convertBtn" class="btn primary">Convert</button>
+          <button id="playBtn" class="btn">Play</button>
+          <button id="arrangeBtn" class="btn primary">Arrange with AI</button>
+          <button id="playBandBtn" class="btn">Play Full Band</button>
+          <button id="stopBtn" class="btn">Stop</button>
+          <button id="downloadBtn" class="btn accent">Download MIDI</button>
+        </div>
+
+        <input
+          id="styleHint"
+          type="text"
+          placeholder="Style hint (example: upbeat indie rock with emotional violin)"
+        />
+
+        <div class="speed-controls">
+          <span class="speed-label">Playback Speed</span>
+          <button id="slowBtn" class="btn" type="button">Slow</button>
+          <button id="fastBtn" class="btn" type="button">Fast</button>
+          <button id="fasterBtn" class="btn" type="button">Faster</button>
+          <input id="speedSlider" type="range" min="50" max="250" step="10" value="100" />
+          <span id="speedValue" class="speed-value">1.0x</span>
+        </div>
+
+        <p id="status" class="status">Ready.</p>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <h2>Mapping</h2>
+          <div id="mapping" class="mapping"></div>
+        </article>
+
+        <article class="panel">
+          <h2>Generated Note Sequence</h2>
+          <pre id="sequence" class="sequence">(convert text to see notes)</pre>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h2>AI Arrangement</h2>
+        <pre id="arrangement" class="sequence">(click "Arrange with AI" to generate full-band tracks)</pre>
+      </section>
+
+      <section class="panel chat-panel">
+        <h2>AI Chatbot</h2>
+        <div id="chatLog" class="chat-log"></div>
+        <div class="chat-controls">
+          <input id="chatInput" type="text" placeholder="Ask the AI about melodies, mapping rules, or prompts..." />
+          <button id="sendBtn" class="btn primary">Send</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/tone@14.8.49/build/Tone.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

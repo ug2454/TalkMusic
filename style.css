@@ -1,0 +1,254 @@
+:root {
+  --bg-a: #f7f3e8;
+  --bg-b: #dfe9f7;
+  --ink: #1f1b2e;
+  --muted: #5f5c72;
+  --panel: rgba(255, 255, 255, 0.74);
+  --stroke: rgba(31, 27, 46, 0.12);
+  --primary: #1741a6;
+  --accent: #ba3c14;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 10% 15%, #fff6dc 0%, transparent 40%),
+    radial-gradient(circle at 90% 0%, #d2efff 0%, transparent 30%),
+    linear-gradient(120deg, var(--bg-a), var(--bg-b));
+}
+
+.app-shell {
+  width: min(980px, 92vw);
+  margin: 2.5rem auto 3rem;
+  display: grid;
+  gap: 1.2rem;
+}
+
+.hero h1 {
+  margin: 0.2rem 0;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.05;
+}
+
+.eyebrow {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+}
+
+.panel {
+  border: 1px solid var(--stroke);
+  background: var(--panel);
+  backdrop-filter: blur(4px);
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+}
+
+.input-panel {
+  display: grid;
+  gap: 0.7rem;
+}
+
+label,
+h2 {
+  margin: 0;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+textarea {
+  width: 100%;
+  min-height: 170px;
+  resize: vertical;
+  border-radius: 12px;
+  border: 1px solid var(--stroke);
+  padding: 0.85rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-family: "IBM Plex Mono", Menlo, Monaco, monospace;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+#styleHint {
+  width: 100%;
+  border-radius: 999px;
+  border: 1px solid var(--stroke);
+  padding: 0.65rem 0.9rem;
+  font-size: 0.96rem;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.speed-controls {
+  display: grid;
+  grid-template-columns: auto auto auto auto 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.speed-label,
+.speed-value {
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+#speedSlider {
+  width: 100%;
+}
+
+.btn {
+  border: 1px solid var(--stroke);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 999px;
+  font-weight: 600;
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.btn.primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn.accent {
+  background: var(--accent);
+  color: #fff;
+}
+
+.status {
+  margin: 0;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.mapping {
+  font-family: "IBM Plex Mono", Menlo, Monaco, monospace;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.3rem 0.8rem;
+  font-size: 0.92rem;
+}
+
+.sequence {
+  margin: 0;
+  max-height: 300px;
+  overflow: auto;
+  white-space: pre-wrap;
+  font-family: "IBM Plex Mono", Menlo, Monaco, monospace;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.chat-panel {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.chat-log {
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0.8rem;
+  min-height: 180px;
+  max-height: 300px;
+  overflow: auto;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.chat-msg {
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  max-width: 85%;
+  line-height: 1.35;
+}
+
+.chat-msg.user {
+  justify-self: end;
+  background: #1741a6;
+  color: #fff;
+}
+
+.chat-msg.assistant {
+  justify-self: start;
+  background: #f1ead5;
+  border: 1px solid rgba(31, 27, 46, 0.12);
+}
+
+.chat-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#chatInput {
+  width: 100%;
+  border-radius: 999px;
+  border: 1px solid var(--stroke);
+  padding: 0.65rem 0.9rem;
+  font-size: 0.96rem;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .speed-controls {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .speed-label {
+    grid-column: 1 / -1;
+  }
+
+  #speedSlider {
+    grid-column: 1 / 3;
+  }
+
+  .speed-value {
+    grid-column: 3 / 4;
+    justify-self: end;
+  }
+
+  .chat-controls {
+    flex-direction: column;
+  }
+
+  .chat-controls .btn {
+    width: 100%;
+  }
+}

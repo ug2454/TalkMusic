@@ -1,0 +1,9 @@
+{
+  "name": "talkmusic",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Transcript to music + OpenAI chatbot prototype",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
